@@ -1,0 +1,247 @@
+<!Doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Loopstudios — Переосмысленный макет</title>
+
+  <style>
+    :root {
+      --black:#0b0b0b;
+      --white:#fff;
+      --muted:#999;
+    }
+    * {
+      box-sizing:border-box;
+    }
+    body {
+      margin:0;
+      font-family: 'Josefin Sans', sans-serif;
+      color:var(--black);
+    }
+
+    header {
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      background: #000;
+      padding: 15px 20px;
+    }
+    .logo {
+      font-weight:700;
+      font-size:22px;
+    }
+    nav.desktop a {
+      margin-left:22px;
+      color:var(--muted);
+      text-decoration:none;
+      font-size:14px;
+      letter-spacing:1px;
+    }
+    .menu-btn {
+      background:transparent;
+      border:0;
+      font-size:20px;
+      cursor:pointer;
+    }
+
+    .hero {
+      height:520px;
+      background-image:url('image-hero.jpg');
+      background-size:cover;
+      background-position:center;
+      display:flex;
+      align-items:center;
+      padding-left:80px;
+      position:relative;
+    }
+    .hero::after {
+      content:'';
+      position:absolute;
+      inset:0;
+      background:linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.35));
+    }
+    .hero .box {
+      position:relative;
+      z-index:1;
+      border:3px solid rgba(255,255,255,0.9);
+      color:var(--white);
+      padding:28px 42px;
+      font-size:44px;
+      line-height:1;
+      letter-spacing:4px;
+      text-transform:uppercase;
+      font-weight:300;
+    }
+
+    .creations {
+      padding:72px 80px;
+      background:#fff;
+    }
+    .creations h2 {
+      font-size:28px;
+      letter-spacing:6px;
+      font-weight:300;
+      margin:0 0 24px;
+    }
+    .grid {
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:24px;
+    }
+    .card {
+      height:320px;
+      background-size:cover;
+      background-position:center;
+      position:relative;
+      overflow:hidden;
+    }
+    .card::after {
+      content:'';
+      position:absolute;
+      inset:0;
+      background:linear-gradient(180deg, rgba(0,0,0,0) 40%, rgba(0,0,0,0.5));
+    }
+    .card .title {
+      position:absolute;
+      bottom:16px;
+      left:16px;
+      color:#fff;
+      font-size:18px;
+      letter-spacing:2px;
+      z-index:2;
+    }
+
+    footer {
+      background:#0b0b0b;
+      color:var(--white);
+      padding:28px 80px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+    footer .small {
+      color:#777;
+      font-size:13px;
+    }
+
+    @media(max-width:900px){
+      .hero {
+        height:420px;
+        padding-left:24px;
+        background-image:url('image-hero.jpg');
+      }
+      .hero .box {
+        font-size:28px;
+        padding:18px 20px;
+      }
+      .creations {
+        padding:40px 20px;
+      }
+      .grid {
+        grid-template-columns:repeat(2,1fr);
+        gap:16px;
+      }
+      footer {
+        padding:20px;
+      }
+    }
+
+    #main-nav {
+      position:fixed;
+      inset:0;
+      background:#000;
+      color:#fff;
+      display:flex;
+      flex-direction:column;
+      padding:80px 32px;
+      gap:28px;
+    }
+    #main-nav a {
+      color:#fff;
+      text-decoration:none;
+      font-size:30px;
+      letter-spacing:6px;
+    }
+    .close-btn {
+      position:absolute;
+      top:20px;
+      right:20px;
+      background:transparent;
+      border:0;
+      color:#fff;
+      font-size:36px;
+      cursor:pointer;
+    }
+
+    @media(min-width:900px){
+      .menu-btn{
+        display:none;
+      } 
+      #main-nav{ 
+        display:none !important;
+      }
+      nav.desktop{ 
+        display:block;
+      } 
+    }
+
+    .menu-btn, 
+    .close-btn, 
+    #main-nav a { 
+      padding:8px; 
+    }
+
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo"><img src="logo.svg"></div>
+
+    <nav class="desktop" aria-label="Главная навигация">
+      <a href="#about">About</a>
+      <a href="#careers">Careers</a>
+      <a href="#events">Events</a>
+      <a href="#products">Products</a>
+      <a href="#support">Support</a>
+    </nav>
+
+    <button class="menu-btn" aria-controls="main-nav" aria-expanded="false">☰</button>
+  </header>
+
+  <section class="hero">
+    <div class="box">Immersive Experiences<br>that deliver</div>
+  </section>
+
+  <nav id="main-nav" hidden aria-label="Мобильное меню">
+    <button class="close-btn" aria-label="Закрыть меню">✕</button>
+    <a href="#about">About</a>
+    <a href="#careers">Careers</a>
+    <a href="#events">Events</a>
+    <a href="#products">Products</a>
+    <a href="#support">Support</a>
+  </nav>
+
+  <section class="creations">
+    <h2>Our Creations</h2>
+    <div class="grid">
+      <div class="card" style="background-image:url('image-deep-earth.jpg')"><div class="title">DEEP EARTH</div></div>
+      <div class="card" style="background-image:url('image-night-arcade.jpg')"><div class="title">NIGHT ARCADE</div></div>
+      <div class="card" style="background-image:url('image-soccer-team.jpg')"><div class="title">SOCCER TEAM VR</div></div>
+      <div class="card" style="background-image:url('image-grid.jpg')"><div class="title">THE GRID</div></div>
+      <div class="card" style="background-image:url('image-from-above.jpg')"><div class="title">FROM UP ABOVE VR</div></div>
+      <div class="card" style="background-image:url('image-pocket-borealis.jpg')"><div class="title">POCKET BOREALIS</div></div>
+      <div class="card" style="background-image:url('image-curiosity.jpg')"><div class="title">THE CURIOSITY</div></div>
+      <div class="card" style="background-image:url('image-fisheye.jpg')"><div class="title">MAKE IT FISHEYE</div></div>
+    </div>
+  </section>
+
+  <footer>
+    <div><strong>loopstudios</strong></div>
+    <div class="small">© 2021 Loopstudios. All rights reserved.</div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html> 
